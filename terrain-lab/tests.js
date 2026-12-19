@@ -34,3 +34,8 @@ for(let y of [-2,-1,0])for(let z of [-2,-1,0,1]){let a=boundary(w.mesh('-1,'+y+'
 assert.throws(()=>World.restore({...w.snapshot(),samples:[['0,0,0',[[0,999]]]]}));
 assert.throws(()=>w.edit({mode:'dig',shape:'sphere',x:0,y:0,z:0,r:99}));
 console.log('PASS: closed cave, intact roof, idempotent digging, material balance, refill, tunnel, shaft, raycast, persistence, mesh seams and validation; '+tris+' triangles.');
+
+const natural=new World(4207);let counts=new Map();for(let i=-32;i<32;i++)for(let j=-32;j<0;j++)for(let k=-32;k<32;k++){if(natural.cellValue(i,j,k)>=0)continue;let m=natural.material(i,j,k);counts.set(m,(counts.get(m)||0)+1);}for(let m of [4,7,8,9,10,11,12])assert.ok(counts.get(m)>0);
+const oldSave=new World(4207,1).snapshot();oldSave.version=1;delete oldSave.model;oldSave.mass=oldSave.mass.slice(0,7);assert.equal(World.restore(oldSave).model,1);
+for(let method of ['blocks','tetra','nets']){let n=0;for(let k of w.allChunks()){let mesh=w.mesh(k,method);assert.equal(mesh.length%18,0);assert.ok(mesh.every(Number.isFinite));n+=mesh.length/18;}assert.ok(n>0);console.log(method+': '+n+' triangles');}
+console.log('PASS: geological deposits, legacy migration, three mesh modes');
