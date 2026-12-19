@@ -1,0 +1,11 @@
+# PROJECT GENESIS — V1.0 integrated prototype
+Original survival/building sandbox. Derived from V0.2; no external assets or libraries.
+
+## Run
+Open `index.html` in a desktop browser for solo play. Use Play without mouse capture if needed. For local shared worlds, install Node.js 20+ and run `node server.js`, then open http://localhost:8080 and click LAN. For trusted devices on the same network, start with `HOST=0.0.0.0 node server.js` (PowerShell: `$env:HOST='0.0.0.0'; node server.js`), open the host's LAN address on port 8080, and allow the port on the private network only. Do not expose this server publicly: it has no authentication and trusts client snapshots. GitHub Pages can host solo mode only. Shared world is stored in world.json; individual inventories and survival are local. Concurrent modifications can conflict; the newer server revision wins. Peer position polling is not competitive real-time multiplayer.
+
+## Controls
+WASD move, mouse or right drag/arrow keys look, Space jump, Shift sprint. 1 gather, 2 foundation, 3 pillar, 4 wall, 5 floor, 6 roof, 7 excavate, 8 fill, 9 fictional energy blaster, 0 solar, P lamp, O workshop, V buggy. F rotate, Q/E height, C dismantle, H eat, T enter/exit buggy, B craft, R rescue, K save, L load, Esc pause. Use creative toggle for free construction. Export/import JSON to transfer worlds between browser origins and versions.
+
+## Scope and limitations
+200 × 200 m heightmap; no enclosed caves. Procedural low-poly WebGL visuals, day/night, decorative water and rain; no photorealistic assets. Modular parts, basic collision, no load-bearing collapse or detailed engineering. Simple bots and survival, fictional combat, abstract crafting, buggy movement and solar/lamp proximity. LAN sharing is a revisioned snapshot demo (up to 16 peers, not load-tested), not an authoritative action server. No online PvP, matchmaking, anti-cheat, scalable persistent world or Unreal Engine port. These remain production work. V1.0 denotes the integrated prototype milestone, not a production release.
