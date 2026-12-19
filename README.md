@@ -1,3 +1,11 @@
+# PROJECT GENESIS — V4.0 volumetric preview
+
+Main game: https://nimbalkaraditya300-coder.github.io/MYWORLD/ . Classic V3.0: /MYWORLD/legacy.html (old saves and LAN). Laboratory: /MYWORLD/terrain-lab/ . V4 uses a separate save key; no automatic V3 migration. Use classic game to access previous saves. Node LAN server: open http://localhost:8080/legacy.html .
+
+V4 integrates the laboratory Surface Nets density kernel (64 × 64 × 24 m, 0.5 m lattice, 192 potential chunks), selective remeshing, procedural geology, material-linked excavation rewards, basic sampled body and cave-floor collision, smooth gradient normals, rock grain, day/night fog, decorative animated river, terrain grass, compact hotbar and collapsible options. The smaller world is intentional for testing. All 25 original catalogue tools remain available, but LAN is disabled in V4; classic retains it. Approximate collision, simplified material accounting and vehicle physics, no real flowing water, terrain collapse, LOD streaming, or actual browser/GPU performance validation. Test with node test.js; classic tests with node test-legacy.js.
+
+---
+
 # PROJECT GENESIS — V2.0 expansion preview
 Original survival/building sandbox. Derived from V0.2; no external assets or libraries.
 
