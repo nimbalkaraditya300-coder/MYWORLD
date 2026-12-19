@@ -1,0 +1,22 @@
+# GENESIS Terrain Laboratory — R1 / R2 / R3 experimental kernel
+
+Open https://nimbalkaraditya300-coder.github.io/MYWORLD/terrain-lab/ after Pages deployment. The main V3.0 game and its saves are independent.
+
+## Run and experiment
+
+- Use **Demo enclosed cave** to excavate a sphere underground, leaving solid terrain above it. Use the cross-section Z slider to inspect its extent.
+- Select sphere, box, or X-axis rounded tunnel (capsule) and click the cross-section to excavate or add material. Enable 3D surface editing to edit a raycast hit. Drag the 3D view to orbit; scroll to zoom.
+- Cutaway clips the 3D mesh, not the terrain data; the 2D slice is a sampled geological cross-section.
+- Save/load locally or export/import JSON. Fill can be supplied without inventory limits; the material ledger measures net extracted/supplied mass, not a conserved closed economy.
+
+## Architecture
+
+32 x 32 x 24 metre bounded region, 0.5 metre lattice, 48 chunks of 16 x 16 x 16 cells. The procedural density field is negative in solid material and positive in air. Sparse chunk maps store edited lattice samples and material overrides; original terrain can be regenerated from the seed. CSG min/max operations implement addition/removal. The renderer uses marching tetrahedra, not Surface Nets, for a simple consistent first implementation. It samples shared lattice boundaries and only remeshes chunks affected by changed samples. Materials are assigned procedurally by depth and illustrative ore veins. Material accounting classifies cell centres and multiplies changed cell count by cell volume and approximate bulk density. This is an estimate, not precise fractional volume integration or real geology.
+
+`terrain.js` = engine; `index.html` = interface, WebGL renderer, cross-section, save/load; `tests.js` = regression tests (run `node terrain-lab/tests.js` from repository root with Node installed).
+
+## Limitations / next steps
+
+Bounded laboratory, no LOD, dynamic streaming, Web Workers, mesh indexing, physically accurate shading or real GPU performance benchmark yet. No integrated player collision, terrain stability, flowing water, machines, foundations or multiplayer. Raycast and geometry use sampled fields; exact geometry/collision agreement is future work. True browser WebGL rendering has not been verified by the automated logic tests. The UI fallback was tested with mocked DOM and Canvas. Geometry boundary comparisons use 0.00003 m tolerance for floating-point/near-zero cases. Geological values are illustrative gameplay parameters.
+
+Next: smooth gradient normals, general oriented swept brush API, material-volume convergence tests, worker remeshing and walking collision against terrain including cave ceilings. Integrate into GENESIS only after those checks.
