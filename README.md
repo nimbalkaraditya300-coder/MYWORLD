@@ -1,4 +1,4 @@
-# PROJECT GENESIS — V1.0 integrated prototype
+# PROJECT GENESIS — V2.0 expansion preview
 Original survival/building sandbox. Derived from V0.2; no external assets or libraries.
 
 ## Run
@@ -8,4 +8,7 @@ Open `index.html` in a desktop browser for solo play. Use Play without mouse cap
 WASD move, mouse or right drag/arrow keys look, Space jump, Shift sprint. 1 gather, 2 foundation, 3 pillar, 4 wall, 5 floor, 6 roof, 7 excavate, 8 fill, 9 fictional energy blaster, 0 solar, P lamp, O workshop, V buggy. F rotate, Q/E height, C dismantle, H eat, T enter/exit buggy, B craft, R rescue, K save, L load, Esc pause. Use creative toggle for free construction. Export/import JSON to transfer worlds between browser origins and versions.
 
 ## Scope and limitations
-200 × 200 m heightmap; no enclosed caves. Procedural low-poly WebGL visuals, day/night, decorative water and rain; no photorealistic assets. Modular parts, basic collision, no load-bearing collapse or detailed engineering. Simple bots and survival, fictional combat, abstract crafting, buggy movement and solar/lamp proximity. LAN sharing is a revisioned snapshot demo (up to 16 peers, not load-tested), not an authoritative action server. No online PvP, matchmaking, anti-cheat, scalable persistent world or Unreal Engine port. These remain production work. V1.0 denotes the integrated prototype milestone, not a production release.
+400 × 400 m chunked heightmap; no enclosed caves. Procedural low-poly WebGL visuals, day/night, decorative water and rain; no photorealistic assets. Modular parts, basic collision, no load-bearing collapse or detailed engineering. Simple bots and survival, fictional combat, abstract crafting, buggy movement and solar/lamp proximity. LAN sharing is a revisioned snapshot demo (up to 16 peers, not load-tested), not an authoritative action server. No online PvP, matchmaking, anti-cheat, scalable persistent world or Unreal Engine port. These remain production work. V1.0 denotes the integrated prototype milestone, not a production release.
+
+## V2.0 expansion preview
+The playable world has grown to 400 × 400 m, with 100 terrain chunks, expanded resources, a minimap, low/balanced/high graphics presets, and five new construction pieces: G concrete wall, J glass panel, U steel beam, N fence, M stone floor. Existing V1.0 save keys and central resource IDs are retained; export your save before upgrading. Run `node test.js` for mocked WebGL logic tests. LAN remains a trusted-network snapshot demo, not a public authoritative multiplayer server. Both LAN clients and host must use the current build. Real WebGL rendering, performance and large-scale multiplayer remain unverified.
